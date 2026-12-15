@@ -72,7 +72,7 @@ static void sem_control(int cmd)
 	case CMD_PAUSE:
 		if (sem.running) {
 			sem.running = false;
-			del_timer(&sem.timer);
+			timer_delete(&sem.timer);
 		}
 		break;
 	case CMD_RESET:
@@ -367,7 +367,7 @@ static void __exit sem_exit(void)
 	spin_lock_irqsave(&sem.lock, flags);
 	sem.running = false;
 	spin_unlock_irqrestore(&sem.lock, flags);
-	del_timer_sync(&sem.timer);
+	timer_delete_sync(&sem.timer);
 
 	proc_remove(sem.proc);
 	device_destroy(sem.cls, sem.dev);
